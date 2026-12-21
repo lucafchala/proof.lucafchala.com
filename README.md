@@ -32,7 +32,8 @@ curl -fsSL https://proof.lucafchala.com/proof.txt.asc | gpg --verify
 | `proof.css` | Styles; theme follows the OS (`prefers-color-scheme`), since there is no JS |
 | `icon.svg`, `fonts/` | Icon and self-hosted fonts |
 | `_headers` | CSP `default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'`, HSTS, COOP/CORP, `text/plain` + CORS for the `.asc`/`.txt` files, `Link` hints |
-| `sitemap.xml`, `robots.txt`, `.well-known/security.txt` | Discovery |
+| `sitemap.xml`, `robots.txt`, `.well-known/security.txt` | Discovery. Renew `security.txt` together with lucafchala.com, status and portal_radio |
+| `functions/`, `_routes.json`, `destaque.css`, `tests/` | Album launch notice (last section) |
 
 ## Why `<!--email_off-->`
 
@@ -55,6 +56,8 @@ CI refuses to merge anything whose signature doesn't verify.
 - `gpg --verify` with the vendored key on: the text extracted from the page, `proof.txt.asc`, and `proof-of-ownership.txt`. The job requires a `VALIDSIG` from `48E73F6F…7B33`.
 - The signed `<pre>` is wrapped in `email_off`.
 - `proof-of-ownership.txt` contains `Luca Ferriani Chala` (the status monitor's marker).
+- `security.txt` expires between 30 days and 1 year from now.
+- The album notice's functions parse and their tests pass.
 
 ## Status
 
@@ -62,7 +65,7 @@ CI refuses to merge anything whose signature doesn't verify.
 
 ## Album launch notice (from fotos)
 
-When fotos.lucafchala.com launches an album with **"Destaque máximo no site"** on, this page shows a blue card at the top of its column ("TURMA 2026 · COLÉGIO SANTA CRUZ **Entre Nós** · o álbum está no ar — Ver o álbum →"). Until then nothing changes.
+When fotos.lucafchala.com launches an album with **"Destaque máximo no site"** on, this page shows a blue card at the top of its column ("TURMA 2026 · COLÉGIO SANTA CRUZ **Entre Nós** · o álbum está no ar — Ver o álbum →"). As of 2026-12-21 it is on; once it is switched off in fotos' dashboard, the page goes back to normal.
 
 - **Server-side, no script on the page.** This page ships **no JavaScript at all** (CSP `script-src 'none'`), and that stays true: the strip is plain HTML + CSS. `functions/_middleware.js` (only for `/`, see `_routes.json`) asks `https://fotos.lucafchala.com/api/destaque`, and if there's a launched album it inserts the strip right after `<body>` and `<link rel="stylesheet" href="/destaque.css">` in `<head>`. The CSP is unchanged.
 - **fotos' answer is foreign data:** only the title, the label and an `https:` link to a known album host (`HOSTS_DE_ALBUM`: `fotos.lucafchala.com`, `entrenos2026.com`) pass, all HTML-escaped. fotos down, slow (2 s) or answering junk → the page is served untouched.
