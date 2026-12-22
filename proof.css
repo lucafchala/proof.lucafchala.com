@@ -38,18 +38,18 @@ h1 em { font-style: italic; color: var(--accent); }
 
 .signed { font-family: var(--code); font-size: 12px; line-height: 1.65; color: var(--text); background: var(--ctrl-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 20px; white-space: pre; overflow-x: auto; tab-size: 4; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.btn { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 8px; color: var(--muted); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; padding: 8px 12px; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 8px; color: var(--muted); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; padding: 8px 12px; min-height: 32px; text-decoration: none; }
 .btn:hover { color: var(--text); border-color: var(--accent-dim); }
 
 ol.steps { list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 14px; }
-ol.steps li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 4px 10px; font-size: 12px; color: var(--muted); }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 10px; font-size: 12px; color: var(--muted); }
 ol.steps li::before { content: counter(s); color: var(--accent); font-family: var(--serif); font-size: 20px; line-height: 1; grid-row: span 2; }
 code, .cmd { font-family: var(--code); }
-.cmd { display: block; background: var(--ctrl-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: var(--text); font-size: 11.5px; overflow-x: auto; white-space: nowrap; }
+.cmd { display: block; background: var(--ctrl-bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: var(--text); font-size: 12px; overflow-wrap: anywhere; }
 dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 12px; }
 dl.facts dt { color: var(--muted); }
 dl.facts dd { overflow-wrap: anywhere; }
-footer { margin-top: 48px; font-size: 11px; color: var(--muted); }
+footer { margin-top: 48px; font-size: 12px; color: var(--muted); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
