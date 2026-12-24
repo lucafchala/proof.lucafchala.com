@@ -7,6 +7,7 @@ A PGP-signed identity statement. Static HTML + CSS, **no JavaScript at all** (CS
 - **`proof.txt.asc` and `proof-of-ownership.txt` must stay identical to the signed block.** status.lucafchala.com checks `proof-of-ownership.txt` for `Luca Ferriani Chala`.
 - **`pgp.asc`** is a vendored copy of keys.lucafchala.com/pgp.asc, used by CI.
 - **Changing the statement requires re-signing it** (see README → "Changing the statement"). An assistant can't do that; ask the owner.
+- **Full name in the title and in the footer**, with the links to lucafchala.com (`rel="author"`) and to the privacy notice.
 - **Styles** live in `proof.css` (style-src `'self'`, no inline styles). The theme comes from `prefers-color-scheme`.
 
 ## Album launch notice
