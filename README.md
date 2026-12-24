@@ -26,6 +26,7 @@ curl -fsSL https://proof.lucafchala.com/proof.txt.asc | gpg --verify
 | File | What |
 |---|---|
 | `index.html` | The page. The statement sits inside `<pre class="signed">` **byte-for-byte as signed**, wrapped in `<!--email_off-->…<!--/email_off-->` |
+| `404.html` | Wrong address, with a real 404. Without it, Cloudflare Pages answers the homepage with a 200 |
 | `proof.txt.asc` | The same clearsigned statement as plain text |
 | `proof-of-ownership.txt` | Also the current signed statement (kept at this path because the status monitor and older links use it) |
 | `pgp.asc` | Vendored copy of the public key (identical to keys.lucafchala.com/pgp.asc), used by CI to verify |
