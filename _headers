@@ -8,18 +8,23 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
 
-# Signed text and key, readable by `curl | gpg` and from other origins.
+# Signed text and key, readable by `curl | gpg` and from other origins. They are
+# copies: `Link: canonical` tells Google which address is the real one (the page,
+# and keys for the PGP key), or it picks one and reports the others as duplicates.
 /proof.txt.asc
+  Link: <https://proof.lucafchala.com/>; rel="canonical"
   Content-Type: text/plain; charset=utf-8
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 
 /proof-of-ownership.txt
+  Link: <https://proof.lucafchala.com/>; rel="canonical"
   Content-Type: text/plain; charset=utf-8
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 
 /pgp.asc
+  Link: <https://keys.lucafchala.com/pgp.asc>; rel="canonical"
   Content-Type: text/plain; charset=utf-8
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
