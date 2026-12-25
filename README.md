@@ -30,7 +30,7 @@ curl -fsSL https://proof.lucafchala.com/proof.txt.asc | gpg --verify
 | `proof.txt.asc` | The same clearsigned statement as plain text |
 | `proof-of-ownership.txt` | Also the current signed statement (kept at this path because the status monitor and older links use it) |
 | `pgp.asc` | Vendored copy of the public key (identical to keys.lucafchala.com/pgp.asc), used by CI to verify |
-| `proof.css` | Styles; theme follows the OS (`prefers-color-scheme`), since there is no JS |
+| `proof.css` | Styles; theme follows the OS (`prefers-color-scheme`), since there is no JS. On paper, always the light one |
 | `icon.svg`, `fonts/` | Icon and self-hosted fonts |
 | `_headers` | CSP `default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'`, HSTS, COOP/CORP, `text/plain` + CORS for the `.asc`/`.txt` files, `Link` hints |
 | `sitemap.xml`, `robots.txt`, `.well-known/security.txt` | Discovery. Renew `security.txt` together with lucafchala.com, status and portal_radio |
